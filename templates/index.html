@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Přehled hlášení</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Název</th>
+        <th>Stroj</th>
+        <th>Hlásil</th>
+        <th>Čas</th>
+        <th>Stav</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in reports %}
+      <tr>
+        <td><a href="{{ url_for('report_detail', report_id=r.id) }}">{{ r.id }}</a></td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.machine_id or '-' }}</td>
+        <td>{{ r.reported_by or '-' }}</td>
+        <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{% if r.resolved %}<span class="badge bg-success">Vyřešeno</span>{% else %}<span class="badge bg-warning text-dark">Otevřené</span>{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">Žádná hlášení</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Hlášení #{{ report.id }}</h1>
+  <dl class="row">
+    <dt class="col-sm-3">Název</dt><dd class="col-sm-9">{{ report.title }}</dd>
+    <dt class="col-sm-3">Popis</dt><dd class="col-sm-9">{{ report.description or '-' }}</dd>
+    <dt class="col-sm-3">Stroj</dt><dd class="col-sm-9">{{ report.machine_id or '-' }}</dd>
+    <dt class="col-sm-3">Hlásil</dt><dd class="col-sm-9">{{ report.reported_by or '-' }}</dd>
+    <dt class="col-sm-3">Čas</dt><dd class="col-sm-9">{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+    <dt class="col-sm-3">Stav</dt><dd class="col-sm-9">{% if report.resolved %}Vyřešeno{% else %}Otevřené{% endif %}</dd>
+  </dl>
+
+  {% if not report.resolved %}
+  <form method="post" action="{{ url_for('resolve', report_id=report.id) }}">
+    <button class="btn btn-success" type="submit">Označit jako vyřešené</button>
+  </form>
+  {% endif %}
+
+  <a class="btn btn-secondary mt-3" href="/">Zpět</a>
+{% endblock %}
